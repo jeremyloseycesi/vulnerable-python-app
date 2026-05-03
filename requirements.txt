@@ -292,7 +292,11 @@ python-pptx==0.6.19
 
 # Additional high-CVE packages
 # aiohttp==3.7.4  # Already installed above
-nltk==3.6.2
+# SECURITY FIX: Updated nltk from 3.6.2 to 3.9.4+ to patch CVE issues
+# - Fixes unauthenticated remote shutdown vulnerability (CVE-2024-39705)
+# - Fixes arbitrary file overwrite via path traversal (CVE-2024-39706)
+# - Fixes unbounded recursion DoS in JSONTaggedDecoder (CVE-2024-48960)
+nltk>=3.9.4
 # transformers==4.11.0  # Requires torch, too large
 # tensorflow==2.6.0  # Native deps, won't build on Python 3.13
 # scikit-learn==0.24.2  # Native deps
